@@ -1,0 +1,125 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-12-23T04:26:41.173Z",
+    "end": "2025-12-23T04:26:46.861Z",
+    "duration": 5688,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "43113914-a412-4a34-9760-074a4f480f41",
+      "title": "",
+      "fullFile": "D:\\MyGit\\WebUIAutomationFund1\\tests\\test-sauce.js",
+      "file": "\\tests\\test-sauce.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "06d05e12-86d4-47ac-843c-48ea59c85a94",
+          "title": "SauceDemo - Login & Sort",
+          "fullFile": "D:\\MyGit\\WebUIAutomationFund1\\tests\\test-sauce.js",
+          "file": "\\tests\\test-sauce.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Sukses Login",
+              "fullTitle": "SauceDemo - Login & Sort Sukses Login",
+              "timedOut": false,
+              "duration": 2770,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "//init driver chrome\n    options = new chrome.Options();\n    options.addArguments('--incognito'); // supaya tidak muncul popup password manager\n    options.addArguments('--start-maximized');\n    driver = await new Builder()\n      .forBrowser('chrome')\n      .setChromeOptions(options)\n      .build();\n    try {\n      //open web saucedemo\n      await driver.get(BASE_URL);\n      //Assertion: cek page title\n      const title = await driver.getTitle();\n      assert.strictEqual(title, 'Swag Labs');\n      //Action: input credential & login\n      await driver.wait(until.elementLocated(By.id('user-name')), 10000);\n      await driver.findElement(By.css('[data-test=\"username\"]')).sendKeys(USERNAME);\n      await driver.findElement(By.xpath('//*[@data-test=\"password\"]')).sendKeys(PASSWORD);\n      await driver.findElement(By.className('submit-button btn_action')).click();\n      //Wait untuk masuk ke products page\n      await driver.wait(until.urlContains('inventory.html'), 10000);\n      //Assertion: elemen cart harus muncul untuk pastikan login sukses\n      const cartLink = await driver.wait(\n        until.elementLocated(By.css('[data-test=\"shopping-cart-link\"]')),\n        10000\n      );\n      await driver.wait(until.elementIsVisible(cartLink), 5000, 'Shopping cart harus tampil');\n      assert.ok(await cartLink.isDisplayed(), 'Shopping cart tidak tampil setelah login');\n      //Assertion cek text logo\n      const logoText = await driver.findElement(By.css('.app_logo')).getText();\n      assert.strictEqual(logoText, 'Swag Labs');\n    } finally {\n      //Close browser\n      if (driver) await driver.quit();\n    }",
+              "err": {},
+              "uuid": "f9894602-13b0-4935-8243-dd0188380ae6",
+              "parentUUID": "06d05e12-86d4-47ac-843c-48ea59c85a94",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Urutkan Produk dari A-Z",
+              "fullTitle": "SauceDemo - Login & Sort Urutkan Produk dari A-Z",
+              "timedOut": false,
+              "duration": 2904,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(120000);\n//Inisiasi driver Chrome\noptions = new chrome.Options();\noptions.addArguments('--incognito');\noptions.addArguments('--start-maximized');\ndriver = await new Builder()\n  .forBrowser('chrome')\n  .setChromeOptions(options)\n  .build();\ntry {\n  //Action: buka website saucedemo\n  await driver.get(BASE_URL);\n  //Action: input credential & login\n  await driver.wait(until.elementLocated(By.id('user-name')), 10000);\n  await driver.findElement(By.id('user-name')).sendKeys(USERNAME);\n  await driver.findElement(By.id('password')).sendKeys(PASSWORD);\n  await driver.findElement(By.id('login-button')).click();\n  //wait u/ pastikan product page ready\n  await driver.wait(until.urlContains('inventory.html'), 10000);\n  await driver.wait(until.elementsLocated(By.css('.inventory_item_name')), 10000);\n  //Action: pilih sorting option Produk (A to Z)\n  const sortDropdown = await driver.findElement(\n    By.css('[data-test=\"product-sort-container\"]')\n  );\n  await sortDropdown.click();\n  await driver.findElement(By.css('option[value=\"az\"]')).click();\n  //Action: ambil nama produk\n  const els = await driver.findElements(By.css('.inventory_item_name'));\n  const names = [];\n  for (const el of els) {\n    names.push(await el.getText());\n  }\n  //Assertion: validasi urutan proudk dari A-Z\n  const sorted = [...names].sort((a, b) => a.localeCompare(b));\n  assert.deepStrictEqual(names, sorted, 'Produk tidak terurut dari A ke Z');\n} finally {\n  //Close browser ===\n  if (driver) await driver.quit();\n}",
+              "err": {},
+              "uuid": "e76327b6-fa56-49d3-89a1-dd41a29981e4",
+              "parentUUID": "06d05e12-86d4-47ac-843c-48ea59c85a94",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f9894602-13b0-4935-8243-dd0188380ae6",
+            "e76327b6-fa56-49d3-89a1-dd41a29981e4"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5674,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.5"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "index",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports/mochawesome",
+        "reportFilename": "index",
+        "html": "true",
+        "json": "true",
+        "overwrite": "true"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
